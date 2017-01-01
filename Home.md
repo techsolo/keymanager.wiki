@@ -44,7 +44,7 @@ On every machine you want to manage make sure you have a generic user (ex. admin
 One liner to prepare a machine for key management (this can be used as a post bash script on spacewalk for instance)
 
 	adduser admin; echo 'admin        ALL=(ALL)       NOPASSWD: ALL
-	Defaults:admin       !requiretty' >> /etc/sudoers.d/00_admin; mkdir /etc/ssh/security; mkdir /etc/ssh/security/control; chmod -R 111 /etc/ssh/security/; chmod -R g+s /etc/ssh/security/; echo 'AcceptEnv LANG LC_* 	LANGUAGE XMODIFIERS
+	Defaults:admin       !requiretty' >> /etc/sudoers.d/00_admin; mkdir /etc/ssh/security; mkdir /etc/ssh/security/control; chmod -R 111 /etc/ssh/security/; chmod -R g+s /etc/ssh/security/; echo 'AcceptEnv LANG LC_* LANGUAGE XMODIFIERS
 	AuthorizedKeysFile /etc/ssh/security/control/%u.auth
 	ChallengeResponseAuthentication no
 	GSSAPIAuthentication yes
