@@ -43,17 +43,17 @@ On every machine you want to manage make sure you have a generic user (ex. admin
 
 One liner to prepare a machine for key management (this can be used as a post bash script on spacewalk for instance)
 
-'adduser admin; echo 'admin        ALL=(ALL)       NOPASSWD: ALL
-Defaults:admin       !requiretty' >> /etc/sudoers.d/00_admin; mkdir /etc/ssh/security; mkdir /etc/ssh/security/control; chmod -R 111 /etc/ssh/security/; chmod -R g+s /etc/ssh/security/; echo 'AcceptEnv LANG LC_* LANGUAGE XMODIFIERS
-AuthorizedKeysFile /etc/ssh/security/control/%u.auth
-ChallengeResponseAuthentication no
-GSSAPIAuthentication yes
-GSSAPICleanupCredentials yes
-PasswordAuthentication no
-PermitRootLogin no
-PrintMotd yes
-Protocol 2
-Subsystem sftp /usr/libexec/openssh/sftp-server
-SyslogFacility AUTHPRIV
-UsePAM yes
-X11Forwarding yes' > /etc/ssh/sshd_config; echo 'ssh-rsa {keymanager_public_key} keymanager' > /etc/ssh/security/control/admin.auth; chown root:root /etc/ssh/security/control/admin.auth; chmod 444 /etc/ssh/security/control/admin.auth;'
+	adduser admin; echo 'admin        ALL=(ALL)       NOPASSWD: ALL
+	Defaults:admin       !requiretty' >> /etc/sudoers.d/00_admin; mkdir /etc/ssh/security; mkdir /etc/ssh/security	/control; chmod -R 111 /etc/ssh/security/; chmod -R g+s /etc/ssh/security/; echo 'AcceptEnv LANG LC_* 	LANGUAGE XMODIFIERS
+	AuthorizedKeysFile /etc/ssh/security/control/%u.auth
+	ChallengeResponseAuthentication no
+	GSSAPIAuthentication yes
+	GSSAPICleanupCredentials yes
+	PasswordAuthentication no
+	PermitRootLogin no
+	PrintMotd yes
+	Protocol 2
+	Subsystem sftp /usr/libexec/openssh/sftp-server
+	SyslogFacility AUTHPRIV
+	UsePAM yes
+	X11Forwarding yes' > /etc/ssh/sshd_config; echo 'ssh-rsa {keymanager_public_key} keymanager' > /etc/ssh	/security/control/admin.auth; chown root:root /etc/ssh/security/control/admin.auth; chmod 444 /etc/ssh/security/control/admin.auth;
