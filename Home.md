@@ -1,6 +1,6 @@
 Hi,
 
-I created this project to facilitate the move to key based authentication for my customers. In the setup as I use it there is a dedicated VM/container that is fully encrypted and has access through SSH on all servers that it needs to manage. The dedicated machine acts as a GIT repository with a hook script that runs the actual keymanager script to deploy the keys. The GIT repository contains only 4 files. I will use "admin" as the generic admin user but you can change it to whatever you want.
+I created this project to facilitate the move to key based authentication for my customers. In the setup as I use it there is a dedicated VM/container that is fully encrypted and has access through SSH on all servers that it needs to manage. The dedicated machine acts as a GIT repository with a hook script that runs the actual keymanager script to deploy the keys. The GIT repository contains only 4 files. I will use "admin" as the generic admin user but you can change it to whatever you want. {keymanager_public_key} is were you will have to fill in the RSA string of your public key of the user that will push the keys. ex. git@keymanager.yourdomain.com
 
 access
 
